@@ -1,3 +1,5 @@
+![Bindex preview](preview.png)
+
 # Bindex
 
 **Bindex is a visual keybind mapper for games with complex controls.** Instead of scrolling through a settings menu or a spreadsheet, you see every binding laid out on a real keyboard and mouse, so you can learn, plan and share a control scheme at a glance. It was built for games like Arma 3, where one key can do five different things depending on modifiers and context.
