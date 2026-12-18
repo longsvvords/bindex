@@ -1,4 +1,4 @@
-![Bindex preview](preview.png)
+![Bindex preview](preview.webp)
 
 # Bindex
 
