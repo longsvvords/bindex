@@ -85,7 +85,7 @@ body.painting .board canvas{touch-action:none}
 
 .pop{position:fixed;z-index:30;width:365px;max-height:calc(100dvh - 16px);overflow:auto;max-width:calc(100vw - 16px);background:var(--layer-01);border:1px solid var(--border-subtle);border-radius:var(--r-l);box-shadow:var(--shadow);padding:8px 12px 12px}
 .pop.sheet{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-width:none}
-.pop-h{display:flex;align-items:center;gap:2px;margin:0 -6px 2px}
+.pop-h{display:flex;align-items:center;gap:2px;margin:0 -6px 2px;cursor:grab;touch-action:none;user-select:none}.pop-h button{cursor:pointer}.pop.dragging,.pop.dragging .pop-h{cursor:grabbing}.pop.sheet .pop-h{cursor:auto}
 .pop-key{font-weight:600;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl{display:block;font-size:12px;color:var(--text-secondary);font-weight:500;margin:9px 0 4px}
 .inp{width:100%;padding:7px 9px;border:1px solid var(--border-subtle);border-radius:var(--r);background:var(--background);font-size:13px}
@@ -94,11 +94,39 @@ body.painting .board canvas{touch-action:none}
 .hint{margin:6px 0 0;font-size:12px;color:var(--text-secondary)}
 .tag{font:500 11px "JetBrains Mono",ui-monospace,monospace;padding:1px 5px;border:1px solid var(--border-subtle);border-radius:4px;background:var(--background);color:var(--text-primary)}
 .row{display:flex;gap:6px;align-items:center}
-.swatches{display:flex;gap:7px;flex-wrap:wrap;padding:2px 0}
-.swatches .sw{width:26px;height:26px}
+.swatches{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;align-items:center;padding:2px 0}
+.swatches .sw{width:100%;height:auto;aspect-ratio:1/1;justify-self:center}
+.swdiv{width:1px;height:16px;background:var(--border-strong);flex:none}
+.sw.swe{display:block;padding:0;box-sizing:border-box;border:1px dashed var(--border-strong);background:transparent;cursor:default;opacity:.6}
+.sw.pick{display:grid;place-items:center;background:none;border:0;border-radius:var(--r-s);color:var(--text-secondary);box-shadow:none}.sw.pick svg{width:16px;height:16px}.sw.pick:hover{color:var(--text-primary);background:var(--layer-hover)}.sw.pick:focus-visible{outline:2px solid var(--text-primary);outline-offset:1px}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--layer-01),0 0 0 3.5px var(--text-primary)}
+.ecell{position:relative;display:flex;min-width:0}.ecell .inp{flex:1;min-width:0;padding-right:26px}.ecell .rm{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:22px;height:22px}
+.cpk{z-index:35;width:240px;padding:6px 10px 10px;display:grid;gap:8px;overflow:visible}
+.cpk-h{margin:0 -4px 0 0}.cpk-t{font-size:12.5px;font-weight:600;padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpk-h .icon{width:26px;height:26px}
+.cpk .cp-sv{height:128px}.cpk .cp-row{gap:7px}.cpk .cp-prev{width:22px;height:22px}.cpk .cp-hue{height:10px}.cpk .cp-th{width:14px;height:14px;margin:-7px 0 0 -7px}
+.cpk .cp-eye{width:24px;height:24px}.cpk .cp-eye svg{width:14px;height:14px}
+.cpk .cp-fmt{width:58px;height:26px;padding:0 4px;font-size:11.5px}.cpk .cp-fields{gap:4px}.cpk .cp-fields .inp{height:26px;padding:0 5px;font-size:11.5px;text-align:center}.cpk .cp-fields.n1 .inp{text-align:left;padding:0 8px}
+.cpk .cp-grid{gap:5px}.cpk .cp-grid .sw{width:17px;height:17px}
+.cpk-f{display:flex;justify-content:space-between;gap:6px}.btn.sm{height:26px;padding:0 10px;font-size:12px}
+.cp{display:grid;gap:12px;margin-top:12px}
+.cp-sv{position:relative;height:190px;border-radius:var(--r);background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,var(--hue,red));cursor:crosshair;touch-action:none;outline:0}
+.cp-sv:focus-visible,.cp-hue:focus-visible{box-shadow:0 0 0 2px var(--layer-01),0 0 0 3.5px var(--text-primary)}
+.cp-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+.cp-row{display:flex;align-items:center;gap:10px}
+.cp-hue{position:relative;flex:1;height:12px;border-radius:6px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer;touch-action:none;outline:0}
+.cp-th{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.25);box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+.cp-prev{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--border-strong)}
+.cp-eye{flex:none}
+.cp-fmt{width:78px;flex:none;height:32px;padding:0 6px}
+.cp-fields{flex:1;display:grid;gap:6px;min-width:0}.cp-fields.n1{grid-template-columns:1fr}.cp-fields.n3{grid-template-columns:repeat(3,1fr)}
+.cp-fields label{position:relative;display:block}.cp-fields .inp{width:100%;height:32px;padding:0 8px;font:500 12.5px "JetBrains Mono",ui-monospace,monospace}
+.cp-fields label span{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--text-secondary);pointer-events:none}
+.cp-lab{font-size:12px;font-weight:600;margin-bottom:8px}
+.cp-grid{display:flex;flex-wrap:wrap;gap:8px}.cp-grid .sw{width:24px;height:24px}
+.cp-none{font-size:12px;color:var(--text-secondary)}
 .pop-f{display:flex;align-items:center;gap:6px;margin-top:12px}
-.bgrid{margin-top:12px;display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1fr) 24px;gap:4px 5px;align-items:center}
-.bgrid.kgrid{grid-template-columns:34px minmax(0,1fr) 24px;margin-top:4px}
+.bgrid{margin-top:12px;display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1fr);gap:4px 5px;align-items:center}
+.bgrid.kgrid{grid-template-columns:34px minmax(0,1fr);margin-top:4px}
 .off-l{color:var(--text-secondary)}
 .bgrid .bh{font-size:11.5px;color:var(--text-secondary);font-weight:500;padding:0 2px 1px}
 .bgrid .inp{height:28px;padding:0 7px;font-size:12.5px}
@@ -193,6 +221,15 @@ body.side-on #maps{margin-right:var(--sidew)}
 .stbl>.flash{animation:bxflash 2s ease-out}
 @keyframes bxflash{0%,35%{box-shadow:inset 0 0 0 100vmax var(--flash,color-mix(in srgb,var(--kc-yellow) 32%,transparent))}100%{box-shadow:inset 0 0 0 100vmax transparent}}
 [data-bx=cyber]{--flash:color-mix(in srgb,var(--accent-2) 20%,transparent)}
+.lockb{width:26px;height:26px;color:var(--text-secondary)}.lockb svg{width:15px;height:15px}.lockb[hidden]{display:none}
+.sr.lkd .sf{cursor:default}.sr.lkd .sf:focus{box-shadow:none}
+.rm.lk{display:grid;place-items:center;cursor:default}.rm.lk svg{width:13px;height:13px}
+.kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:var(--r-s);background:var(--layer-01);font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:var(--text-primary);white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;margin-top:10px}
+.hgrid h3{margin:10px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;padding:4px 0;border-bottom:1px solid var(--border-subtle);font-size:13px}
+.hrow>span:last-child{display:flex;gap:4px;align-items:center;flex:none;color:var(--text-secondary);font-size:12px}
+.hnote{margin:16px 0 0;font-size:12px;color:var(--text-secondary)}
 .tc{position:relative;display:flex;min-width:0}.tc .sf{flex:1;min-width:0}
 .tc.bad .sf{color:var(--support-error);padding-right:24px}.tc.bad .sf::placeholder{color:var(--support-error);opacity:1}
 .cfx{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:18px;height:18px;border-radius:var(--r-s);color:var(--support-error);cursor:help;outline:0}
@@ -309,6 +346,8 @@ body.focus.show-exit #exitbar{opacity:1;transform:translate(-50%,0);pointer-even
 [data-bx=cyber] .lcard{background:color-mix(in srgb,var(--white) 2%,transparent);border-color:var(--border-strong)}[data-bx=cyber] .lcard[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 16px color-mix(in srgb,var(--accent) 25%,transparent)}
 [data-bx=cyber] .lcard svg{background:color-mix(in srgb,var(--accent) 4%,transparent)}[data-bx=cyber] .lcard svg :is(rect,.k){fill:color-mix(in srgb,var(--white) 3%,transparent);stroke:color-mix(in srgb,var(--accent) 60%,transparent)}
 [data-bx=cyber] .lcard svg .seam{stroke:color-mix(in srgb,var(--accent) 45%,transparent);stroke-width:.03}[data-bx=cyber] .lcard svg .ln{stroke:var(--accent-2)}[data-bx=cyber] .lcard svg .wh{fill:var(--accent)}
+[data-bx=cyber] .sw.pick{outline:0;border:0;background:none;box-shadow:none;color:var(--accent)}[data-bx=cyber] .sw.pick:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+[data-bx=cyber] .sw.swe{border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);background:transparent;outline:0;box-shadow:none}
 [data-bx=cyber] .soonb{background:color-mix(in srgb,var(--accent-2) 14%,transparent);color:var(--accent-2);text-transform:uppercase;letter-spacing:.1em}
 [data-bx=cyber] .lnone{border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
 [data-bx=cyber] .pf{background:linear-gradient(var(--accent),var(--accent)) 100% 100%/14px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/2px 14px no-repeat,var(--layer-01);border-color:var(--border-strong)}
@@ -341,13 +380,13 @@ body.focus.show-exit #exitbar{opacity:1;transform:translate(-50%,0);pointer-even
     <div class="grow"></div>
     <button id="pClose" class="icon" title="Close (Esc)" aria-label="Close"></button>
   </div>
-  <div class="bgrid kgrid"><div class="bh" style="text-align:center">Show</div><div class="bh">Key name</div><div></div><input type="checkbox" id="pLabelVis" class="cb" checked title="Show the key name on this key" aria-label="Show the key name on this key"><input id="pLabel" class="inp" maxlength="60" autocomplete="off" aria-label="Key name"><button id="pReset" class="icon rm" type="button" title="Reset to the default name" aria-label="Reset key name"></button></div>
+  <div class="bgrid kgrid"><div class="bh" style="text-align:center">Show</div><div class="bh">Key name</div><input type="checkbox" id="pLabelVis" class="cb" checked title="Show the key name on this key" aria-label="Show the key name on this key"><div class="ecell"><input id="pLabel" class="inp" maxlength="60" autocomplete="off" aria-label="Key name"><button id="pReset" class="icon rm" type="button" title="Reset to the default name" aria-label="Reset key name"></button></div></div>
   <div id="pRows" class="bgrid" role="table" aria-label="Bindings on this key"></div>
   <button id="pAddRow" class="btn ghost addrow" type="button"></button>
   <p class="hint">Put keys in brackets to show them as tags: [Shift] + R becomes <span class="tag">Shift</span> + R. Unchecked rows stay saved but aren't drawn.</p>
   <span class="fl">Color</span>
   <div id="pColors" class="swatches" role="group" aria-label="Key color"></div>
-  <div class="pop-f"><button id="pClear" class="btn ghost">Clear key</button><div class="grow"></div><button id="pDone" class="btn primary">Done</button></div>
+  <div class="pop-f"><button id="pClear" class="btn">Clear key</button><div class="grow"></div><button id="pDone" class="btn primary">Done</button></div>
 </div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="modal" class="modal" hidden><div id="dlg" class="dlg" role="dialog" aria-modal="true"></div></div>
@@ -367,7 +406,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hosted=()=>!!(window.claude&&typeof window.claude.use==='function');
 
 /* ---------- icons ---------- */
-const IC={warn:'<path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',filter:'<path d="M3 5h18l-7 8.5V19l-4-2v-3.5L3 5z"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',mouse:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>',gamepad:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"/>',chev:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+const IC={pipette:'<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 3.6"/><path d="M12 17h.01"/>',warn:'<path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',filter:'<path d="M3 5h18l-7 8.5V19l-4-2v-3.5L3 5z"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',mouse:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>',gamepad:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"/>',chev:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 x:'<path d="M18 6 6 18M6 6l12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
 undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
 download:'<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
@@ -402,6 +441,14 @@ const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* key colors: values live in the --kc-* component tokens, per theme */
 const COLORS=[['white','White'],['black','Black'],['red','Red'],['green','Green'],['blue','Blue'],['yellow','Yellow'],['orange','Orange']].map(([id,name])=>({id,name,tok:`var(--kc-${id})`}));
 const COLOR=Object.fromEntries(COLORS.map(c=>[c.id,c]));
+/* custom colors are stored as #rrggbb; built-ins stay ids so they follow the theme */
+const isHex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c),validColor=c=>!!COLOR[c]||isHex(c);
+const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgbHex=(r,g,b)=>'#'+[r,g,b].map(x=>Math.round(clamp(x,0,255)).toString(16).padStart(2,'0')).join('');
+const relLum=h=>{const[r,g,b]=hexRgb(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const autoFg=h=>relLum(h)>.4?'#17181a':'#ffffff';
+const keyCol=c=>COLOR[c]?T.kc[c]:isHex(c)?{bg:c.toLowerCase(),fg:autoFg(c)}:null;
+const colTok=c=>COLOR[c]?COLOR[c].tok:isHex(c)?c:'transparent',colName=c=>COLOR[c]?COLOR[c].name:isHex(c)?c.toUpperCase():'Default';
+const pushRecent=h=>{h=h.toLowerCase();UI.recent=[h,...(UI.recent||[]).filter(x=>x!==h)].slice(0,12);saveUI()};
 
 /* ---------- default key names ---------- */
 const LABEL={Escape:'Esc',Backquote:'~',Minus:'-',Equal:'=',Backspace:'Backspace',Tab:'Tab',BracketLeft:'[',BracketRight:']',Backslash:'\\',CapsLock:'Caps Lock',
@@ -516,9 +563,9 @@ function fromText(t,id){const own=(defLabel(id)||'').toLowerCase();return t.spli
  left=left.replace(/[×x]\s?(\d+)/i,(_,n)=>{p='×'+n;return' '}).replace(/\b(hold|tap|double[ -]tap|long press|release)\b/i,w=>{p=p||w[0].toUpperCase()+w.slice(1).toLowerCase();return' '});
  const rest=left.replace(/\+/g,' ').split(/\s+/).filter(w=>w&&w.toLowerCase()!==own);if(rest.length)mods.push(...rest);
  const o={a:a.trim()},t=legacyTrig(mods.join(' + '),p);if(t)o.t=t;return o}).filter(o=>o.a||o.t)}
-function cleanKeys(k){const o={};if(k&&typeof k==='object')for(const[id,d]of Object.entries(k)){if(!d||typeof d!=='object')continue;const e={};const b=Array.isArray(d.binds)?cleanBinds(d.binds):typeof d.text==='string'?fromText(d.text,id):[];if(b.length)e.binds=b;if(COLOR[d.color])e.color=d.color;if(typeof d.label==='string'&&d.label)e.label=d.label.slice(0,60);if(d.hideLabel)e.hideLabel=true;if(Object.keys(e).length)o[String(id).slice(0,40)]=e}return o}
+function cleanKeys(k){const o={};if(k&&typeof k==='object')for(const[id,d]of Object.entries(k)){if(!d||typeof d!=='object')continue;const e={};const b=Array.isArray(d.binds)?cleanBinds(d.binds):typeof d.text==='string'?fromText(d.text,id):[];if(b.length)e.binds=b;if(validColor(d.color))e.color=COLOR[d.color]?d.color:d.color.toLowerCase();if(typeof d.label==='string'&&d.label)e.label=d.label.slice(0,60);if(d.hideLabel)e.hideLabel=true;if(Object.keys(e).length)o[String(id).slice(0,40)]=e}return o}
 function sanitize(p){if(!p||typeof p!=='object'||!Array.isArray(p.maps))return null;const o={id:typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)?p.id:uid(),name:String(p.name||'Untitled profile').slice(0,120),updatedAt:+p.updatedAt||0};if(p.pristine)o.pristine=true;
- o.maps=p.maps.filter(m=>m&&typeof m==='object').map(m=>({id:typeof m.id==='string'&&m.id?m.id.slice(0,40):uid(),name:String(m.name||'Untitled map').slice(0,120),layout:LMAP[m.layout]?m.layout:'tkl',showLabels:m.showLabels!==false,...(MMAP[m.mouse]?{mouse:m.mouse,showMouse:m.showMouse!==false}:{}),keys:cleanKeys(m.keys)}));return o}
+ o.maps=p.maps.filter(m=>m&&typeof m==='object').map(m=>({id:typeof m.id==='string'&&m.id?m.id.slice(0,40):uid(),name:String(m.name||'Untitled map').slice(0,120),layout:LMAP[m.layout]?m.layout:'tkl',showLabels:m.showLabels!==false,...(MMAP[m.mouse]?{mouse:m.mouse,showMouse:m.showMouse!==false}:{}),...(m.locked?{locked:true}:{}),keys:cleanKeys(m.keys)}));return o}
 function sampleProfile(){const k=(x,color)=>{const o={binds:(Array.isArray(x)?x:[[x]]).map(([a,t,h])=>{const b={a};if(t)b.t=t;if(h)b.hide=true;return b})};if(color)o.color=color;return o};
  return{id:uid(),name:'Example shooter (sample)',updatedAt:0,pristine:true,maps:[
  {id:uid(),name:'On foot',layout:'tkl',mouse:'mouse-5',showMouse:true,showLabels:true,keys:{MouseLeft:k('Fire','red'),MouseRight:k([['Aim down sights'],['Hold breath','[Shift]']],'red'),MouseMiddle:k('Ping','blue'),MouseWheel:k('Switch weapon','orange'),MouseForward:k('Lean right','green'),MouseBack:k('Lean left','green'),KeyW:k('Move forward','green'),KeyA:k('Strafe left','green'),KeyS:k('Move back','green'),KeyD:k('Strafe right','green'),
@@ -546,7 +593,7 @@ addEventListener('pagehide',()=>saveLocal(true));
 const H={u:[],r:[]};
 const snap=()=>JSON.stringify({active:S.active,profiles:S.profiles});
 function checkpoint(){H.u.push(snap());if(H.u.length>150)H.u.shift();H.r.length=0;renderUndo()}
-function restore(j){const o=JSON.parse(j);const prev=new Map(S.profiles.map(p=>[p.id,JSON.stringify(p)]));const now=Date.now();
+function restore(j){const o=JSON.parse(j),lk=new Set(S.profiles.flatMap(p=>p.maps.filter(m=>m.locked).map(m=>m.id)));o.profiles.forEach(p=>p.maps.forEach(m=>{if(lk.has(m.id))m.locked=true;else delete m.locked}));const prev=new Map(S.profiles.map(p=>[p.id,JSON.stringify(p)]));const now=Date.now();
  o.profiles.forEach(p=>{if(prev.get(p.id)!==JSON.stringify(p)){p.updatedAt=now;delete p.pristine}});S.profiles=o.profiles;S.active=o.active;renderAll();save()}
 function undo(){if(!H.u.length)return;H.r.push(snap());restore(H.u.pop())}
 function redo(){if(!H.r.length)return;H.u.push(snap());restore(H.r.pop())}
@@ -602,7 +649,7 @@ function drawKey(ctx,k,kd,u,ox,oy,o){
  const cy=T.cy,g=Math.max(1,u*.05),lip=cy||k.flat?0:Math.max(1.5,u*.06),r=Math.max(2,u*.075),cc=Math.max(3,u*.12);
  const x=ox+k.x*u+g,y=oy+k.y*u+g,w=k.w*u-2*g,h=k.h*u-2*g;
  let cid=kd.color;if(o.preview)cid=o.preview==='none'?null:o.preview;
- const R=k.cr?k.cr.map(c=>Math.max(r,c*u)):r,C=COLOR[cid],K=C?T.kc[cid]:null,nc=cy&&K?K.bg:null,bg=cy?(nc?alpha(nc,.13):T.key):K?K.bg:T.key,fg=K?K.fg:T.keyFg,lm=cy?0:lum(bg);
+ const R=k.cr?k.cr.map(c=>Math.max(r,c*u)):r,K=keyCol(cid),C=K,nc=cy&&K?K.bg:null,bg=cy?(nc?alpha(nc,.13):T.key):K?K.bg:T.key,fg=K?K.fg:T.keyFg,lm=cy?0:lum(bg);
  ctx.save();
  if(k.r){const cx=ox+k.rx*u,cy=oy+k.ry*u;ctx.translate(cx,cy);ctx.rotate(k.r*Math.PI/180);ctx.translate(-cx,-cy)}
  if(k.flat){}else if(cy){cham(ctx,x,y,w,h,cc);ctx.fillStyle=bg;ctx.fill();ctx.save();if(nc){ctx.shadowColor=alpha(nc,.6);ctx.shadowBlur=u*.16}ctx.lineWidth=nc?1.3:1;ctx.strokeStyle=nc||alpha(T.ink,.16);ctx.stroke();ctx.restore();
@@ -636,7 +683,7 @@ function hudFrame(ctx,L,u,ox,oy,P,exp){const x0=ox-P,y0=oy-P,W=L.w*u+2*P,H=L.h*u
  ctx.textAlign='left';ctx.fillStyle=alpha(T.acc,.8);ctx.fillText(ellip(ctx,lt,room),x0+b+u*.2,y0+H-P/2);
  if(rt){ctx.textAlign='right';ctx.fillStyle=alpha(T.acc2,.75);ctx.fillText(rt,x0+W-b-u*.2,y0+H-P/2)}}
 function drawMouse(ctx,map,Q,u,x0,y0,st){const G=Q.geo,X=v=>x0+v*u,Y=v=>y0+v*u,cy=T.cy,lip=cy?0:Math.max(1.5,u*.06);
- const col=id=>{let c=map.keys[id]?.color;if(st.paint&&st.hover===id)c=st.paint==='none'?null:st.paint;return COLOR[c]?T.kc[c]:null},on=id=>st.hover===id||st.sel===id;
+ const col=id=>{let c=map.keys[id]?.color;if(st.paint&&st.hover===id)c=st.paint==='none'?null:st.paint;return keyCol(c)},on=id=>st.hover===id||st.sel===id;
  const ring=sel=>{ctx.lineWidth=sel?Math.max(2,u*.035):1.5;ctx.strokeStyle=cy?(sel?T.acc2:alpha(T.acc2,.6)):(sel?T.ink:alpha(T.ink,.4))};
  const bx=X(G.bx),by=Y(G.by),bw=MB.w*u,bh=MB.h*u,BR=[MB.rt*u,MB.rt*u,MB.rb*u,MB.rb*u],body=()=>rr(ctx,bx,by,bw,bh-lip,BR),dim=cy?T.plate:mix(T.key,T.ink,.2);
  if(cy){body();ctx.fillStyle=alpha(T.acc,.04);ctx.fill()}else{ctx.fillStyle=mix(T.key,'#000',lum(T.key)>.6?.17:.42);rr(ctx,bx,by,bw,bh,BR);ctx.fill();body();ctx.fillStyle=T.key;ctx.fill()}
@@ -681,54 +728,65 @@ function keyRect(v,id){const k=v.L?.keys.find(k=>k.id===id);if(!k)return null;co
 const keyData=(m,id)=>m.keys[id]||(m.keys[id]={});
 const bindLine=b=>[b.a||'',b.t?`\u0001${b.t}\u0002`:''].filter(Boolean).join(' ');
 const tidy=(m,id)=>{const d=m.keys[id];if(d&&!d.binds?.length&&!d.color&&!d.label&&!d.hideLabel)delete m.keys[id]};
-const fitName=el=>{el.size=Math.max(6,Math.min(40,el.value.length+1))};
+const nameRuler=D.createElement('span');nameRuler.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0';D.body.append(nameRuler);
+/* size the map name to its text, so nothing (like the lock) floats far from it */
+const fitName=el=>{if(!el.isConnected){requestAnimationFrame(()=>el.isConnected&&fitName(el));return}const cs=getComputedStyle(el);
+ for(const k of['fontFamily','fontSize','fontWeight','letterSpacing','textTransform'])nameRuler.style[k]=cs[k];nameRuler.textContent=el.value||el.placeholder||' ';
+ el.style.width=Math.ceil(nameRuler.getBoundingClientRect().width+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+2)+'px'};
+const fitNames=()=>D.querySelectorAll('.mname').forEach(fitName);D.fonts?.ready.then(fitNames);
 
 function renderMaps(){closeEditor();views.forEach(v=>v.ro.disconnect());views.clear();const host=$('#maps'),P=prof(),st=host.scrollTop;host.innerHTML='';
  if(!P.maps.length){host.innerHTML=`<div class="empty"><b>No maps in this profile</b><span>A map is one keyboard. Add one for each mode, like on foot or in a vehicle.</span><button class="btn primary" id="emptyAdd">${ic('plus')}Add a map</button></div>`;$('#emptyAdd').onclick=addMap;applyUI();return}
  P.maps.forEach((m,i)=>host.append(section(m,i,P.maps.length)));applyUI();host.scrollTop=UI.focus?0:st}
 function section(m,i,n){const sec=D.createElement('section');sec.className='map';
- sec.innerHTML=`<div class="board"><header class="mhead"><input class="mname" aria-label="Map name" maxlength="80" spellcheck="false"><div class="grow"></div><button class="icon more" title="More" aria-haspopup="menu">${ic('more')}</button></header><canvas tabindex="0" aria-label="Keyboard map. Click a key to edit it (not available in full screen)."></canvas></div>`;
+ sec.innerHTML=`<div class="board"><header class="mhead"><input class="mname" aria-label="Map name" maxlength="80" spellcheck="false"><button class="icon lockb" type="button" title="Locked. Click to unlock" aria-label="Map is locked. Unlock">${ic('lock')}</button><div class="grow"></div><button class="icon more" title="More" aria-haspopup="menu">${ic('more')}</button></header><canvas tabindex="0" aria-label="Keyboard map. Click a key to edit it (not available in full screen)."></canvas></div>`;
  const nm=$('.mname',sec),board=$('.board',sec),cv=$('canvas',sec);nm.value=m.name;fitName(nm);
  let typed=false;nm.onfocus=()=>{typed=false};nm.oninput=()=>{if(!typed){checkpoint();typed=true}m.name=nm.value;fitName(nm);touch();save()};
  nm.onkeydown=e=>{if(e.key==='Enter')nm.blur()};nm.onblur=()=>{if(!nm.value.trim()){m.name='Untitled map';nm.value=m.name;fitName(nm);save()}};
-  const mb=$('.more',sec);mb.onclick=()=>toggleMenu(mb,[
-  {label:'Full screen',icon:'max',hint:'Esc exits',onClick:()=>setFocus(m.id)},{sep:1},
+  const lb=$('.lockb',sec),syncLock=()=>{const L=!!m.locked;nm.readOnly=L;sec.classList.toggle('locked',L);lb.hidden=!L};syncLock();lb.onclick=()=>toggleLock(m);
+  const mb=$('.more',sec);mb.onclick=()=>{const L=!!m.locked;toggleMenu(mb,[
+  {label:'Full screen',icon:'max',hint:'Esc exits',onClick:()=>setFocus(m.id)},{label:L?'Unlock map':'Lock map',icon:L?'unlock':'lock',hint:'L',onClick:()=>toggleLock(m)},{sep:1},
   {label:'Show key names',icon:'type',checked:m.showLabels,onClick:()=>{checkpoint();m.showLabels=!m.showLabels;touch();save();draw(v)}},
-  {label:'Rename',icon:'pencil',onClick:()=>{nm.focus();nm.select()}},{label:'Change layout…',icon:'keyboard',hint:lay(m).name+(m.mouse?' + mouse':''),onClick:()=>changeLayout(m)},
-  m.mouse?{label:'Show mouse',icon:'mouse',checked:m.showMouse!==false,onClick:()=>{checkpoint();m.showMouse=m.showMouse===false;touch();save();closeEditor();draw(v);sideSoon()}}:{label:'Add a mouse…',icon:'mouse',onClick:()=>changeLayout(m,'ms')},
+  {label:'Rename',icon:'pencil',disabled:L,onClick:()=>{nm.focus();nm.select()}},{label:'Change layout…',icon:'keyboard',disabled:L,hint:lay(m).name+(m.mouse?' + mouse':''),onClick:()=>changeLayout(m)},
+  m.mouse?{label:'Show mouse',icon:'mouse',checked:m.showMouse!==false,onClick:()=>{checkpoint();m.showMouse=m.showMouse===false;touch();save();closeEditor();draw(v);sideSoon()}}:{label:'Add a mouse…',icon:'mouse',disabled:L,onClick:()=>changeLayout(m,'ms')},
   {label:'Download as PNG',icon:'image',hint:'.png',onClick:()=>exportPng([m])},
   {label:'Duplicate map',icon:'copy',onClick:()=>dupMap(m)},{sep:1},
   {label:'Move up',icon:'up',disabled:i===0,onClick:()=>moveMap(m,-1)},{label:'Move down',icon:'down',disabled:i===n-1,onClick:()=>moveMap(m,1)},{sep:1},
-  {label:'Clear all keys',icon:'eraser',disabled:!Object.keys(m.keys).length,onClick:()=>clearMap(m)},{label:'Delete map',icon:'trash',danger:true,onClick:()=>delMap(m)}],'right');
- const v={map:m,sec,board,cv,head:$('.mhead',sec),ctx:cv.getContext('2d'),hover:null};
+  {label:'Clear all keys',icon:'eraser',disabled:L||!Object.keys(m.keys).length,onClick:()=>clearMap(m)},{label:'Delete map',icon:'trash',danger:!L,disabled:L,onClick:()=>delMap(m)}],'right')};
+ const v={map:m,sec,board,cv,head:$('.mhead',sec),ctx:cv.getContext('2d'),hover:null,syncLock};
  v.ro=new ResizeObserver(()=>{draw(v);if(ED&&ED.mapId===m.id)placePop()});v.ro.observe(board);views.set(m.id,v);
- const setHover=id=>{if(UI.focus)id=null;if(id!==v.hover){v.hover=id;cv.style.cursor=PAINT?'crosshair':id?'pointer':'default';draw(v)}};
+ const setHover=id=>{if(UI.focus||m.locked)id=null;if(id!==v.hover){v.hover=id;cv.style.cursor=PAINT?'crosshair':id?'pointer':'default';draw(v)}};
  cv.addEventListener('pointermove',e=>{const id=hitAt(v,e);if(v.painting&&id&&id!==v.last)paintKey(v,id);setHover(id)});
  cv.addEventListener('pointerleave',()=>setHover(null));
- cv.addEventListener('pointerdown',e=>{if(e.button!==0||UI.focus)return;const id=hitAt(v,e);if(PAINT){if(!id)return;e.preventDefault();checkpoint();v.painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}paintKey(v,id);return}v.down=id});
+ cv.addEventListener('pointerdown',e=>{if(e.button!==0||UI.focus)return;const id=hitAt(v,e);if(ED&&!PAINT&&(!id||m.locked))closeEditor();if(PAINT){if(!id)return;if(m.locked){toast(`“${m.name}” is locked`);return}e.preventDefault();checkpoint();v.painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}paintKey(v,id);return}v.down=id});
  cv.addEventListener('pointerup',e=>{if(v.painting){v.painting=false;v.last=null;return}const id=hitAt(v,e);if(id&&id===v.down)openEditor(m.id,id);v.down=null});
  cv.addEventListener('pointercancel',()=>{v.painting=false;v.down=null});
  cv.addEventListener('keydown',e=>{if(e.key==='Enter'&&!ED){const k=v.L?.keys.find(k=>k.id==='KeyQ')||v.L?.keys[0];if(k){e.preventDefault();openEditor(m.id,k.id)}}});
  return sec}
-function paintKey(v,id){v.last=id;const kd=keyData(v.map,id);if(PAINT==='none')delete kd.color;else kd.color=PAINT;tidy(v.map,id);touch();save();draw(v)}
+function toggleLock(m){m.locked=!m.locked;if(!m.locked)delete m.locked;if(m.locked&&ED&&ED.mapId===m.id)closeEditor();const v=views.get(m.id);v?.syncLock();if(v)draw(v);touch();save();renderSide();toast(m.locked?`Locked “${m.name}”`:`Unlocked “${m.name}”`)}
+function paintKey(v,id){if(v.map.locked)return;v.last=id;const kd=keyData(v.map,id);if(PAINT==='none')delete kd.color;else kd.color=PAINT;tidy(v.map,id);touch();save();draw(v)}
 
 /* ---------- key editor ---------- */
 const pop=$('#pop'),pRows=$('#pRows'),pLabel=$('#pLabel'),pVis=$('#pLabelVis');
 $('#pPrev').innerHTML=ic('left');$('#pNext').innerHTML=ic('right');$('#pClose').innerHTML=ic('x');
-$('#pColors').innerHTML=[{id:'none',name:'Default'},...COLORS].map(c=>`<button class="sw${c.id==='none'?' none':''}" data-c="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="false"></button>`).join('');
-function openEditor(mapId,keyId){if(PAINT||UI.focus)return;const v=views.get(mapId);if(!v)return;const prev=ED&&views.get(ED.mapId);ED={mapId,keyId,typed:false};if(prev&&prev!==v)draw(prev);
+function renderSwatches(kd){const cur=kd.color,rec=UI.recent.slice(0,4);if(isHex(cur)&&!rec.includes(cur.toLowerCase()))rec.splice(3,1,cur.toLowerCase());
+ $('#pColors').innerHTML=[{id:'none',name:'Default'},...COLORS].map(c=>`<button class="sw${c.id==='none'?' none':''}" data-c="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${c.id==='none'?!cur:c.id===cur}"></button>`).join('')
+  +rec.map(h=>`<button class="sw" data-c="${h}" style="--c:${h}" title="${h.toUpperCase()}" aria-label="Custom color ${h.toUpperCase()}" aria-pressed="${h===(cur||'').toLowerCase()}"></button>`).join('')
+  +Array.from({length:4-rec.length},()=>'<span class="sw swe" aria-hidden="true"></span>').join('')
+  +`<button class="sw pick" type="button" title="Custom color…" aria-label="Pick a custom color">${ic('pipette')}</button>`}
+function openEditor(mapId,keyId){if(PAINT||UI.focus)return;const v=views.get(mapId);if(!v)return;if(v.map.locked){toast(`“${v.map.name}” is locked. Unlock it from the map’s ⋯ menu.`);return}const prev=ED&&views.get(ED.mapId);ED={mapId,keyId,typed:false};if(prev&&prev!==v)draw(prev);
  fillEditor();pop.hidden=false;placePop();draw(v);if(matchMedia('(pointer:fine)').matches)focusFirst()}
 function closeEditor(){if(!ED)return;const v=views.get(ED.mapId);ED=null;pop.hidden=true;if(v)draw(v)}
 function curKey(){const v=ED&&views.get(ED.mapId);return v?{v,m:v.map,kd:v.map.keys[ED.keyId]||{}}:null}
 function fillEditor(){const c=curKey();if(!c)return;const{kd}=c,dl=defLabel(ED.keyId);
  $('#pKey').textContent=kd.label||dl||'Key';ED.rows=(kd.binds||[]).map(b=>({a:b.a||'',t:b.t||'',hide:!!b.hide}));while(ED.rows.length<3)ED.rows.push(blank());renderRows();pLabel.value=kd.label||'';pLabel.placeholder=dl||'No default name';
  pVis.checked=!kd.hideLabel;$('#pReset').hidden=!(kd.label||kd.hideLabel);pLabel.classList.toggle('off-l',!!kd.hideLabel);pVis.title=kd.hideLabel?'Key name hidden on this key':'Key name shown on this key';
- for(const b of $('#pColors').children)b.setAttribute('aria-pressed',(b.dataset.c==='none'&&!kd.color)||b.dataset.c===kd.color)}
+ renderSwatches(kd)}
 function edit(fn){const c=curKey();if(!c)return;if(!ED.typed){checkpoint();ED.typed=true}const kd=keyData(c.m,ED.keyId);fn(kd);tidy(c.m,ED.keyId);touch();save();draw(c.v)}
 const blank=()=>({a:'',t:'',hide:false});
 const filled=r=>r.a.trim()||r.t.trim();
 function renderRows(){const ph=ED.rows.some(filled)?['','']:['e.g. Mantle','e.g. [Shift], x2'];
- pRows.innerHTML=`<div></div><div class="bh">Action</div><div class="bh">Trigger</div><div></div>`+ED.rows.map((r,i)=>`<div class="brow${r.hide?' off':''}" data-i="${i}" role="row"><input type="checkbox" class="cb"${r.hide?'':' checked'} title="${r.hide?'Hidden on the key':'Shown on the key'}" aria-label="Show row ${i+1} on the key"><input class="inp" data-f="a" value="${esc(r.a)}" placeholder="${i?'':ph[0]}" aria-label="Action ${i+1}" autocomplete="off" maxlength="200"><input class="inp trig" data-f="t" value="${esc(r.t)}" placeholder="${i?'':ph[1]}" aria-label="Trigger ${i+1}" autocomplete="off" spellcheck="false" maxlength="200"><button class="icon rm" type="button" title="Remove row" aria-label="Remove row ${i+1}">${ic('x')}</button></div>`).join('')}
+ pRows.innerHTML=`<div></div><div class="bh">Action</div><div class="bh">Trigger</div>`+ED.rows.map((r,i)=>`<div class="brow${r.hide?' off':''}" data-i="${i}" role="row"><input type="checkbox" class="cb"${r.hide?'':' checked'} title="${r.hide?'Hidden on the key':'Shown on the key'}" aria-label="Show row ${i+1} on the key"><input class="inp" data-f="a" value="${esc(r.a)}" placeholder="${i?'':ph[0]}" aria-label="Action ${i+1}" autocomplete="off" maxlength="200"><div class="ecell"><input class="inp trig" data-f="t" value="${esc(r.t)}" placeholder="${i?'':ph[1]}" aria-label="Trigger ${i+1}" autocomplete="off" spellcheck="false" maxlength="200"><button class="icon rm" type="button" title="Remove row" aria-label="Remove row ${i+1}">${ic('x')}</button></div></div>`).join('')}
 function commitRows(){edit(kd=>{const b=cleanBinds(ED.rows.filter(filled));if(b.length)kd.binds=b;else delete kd.binds})}
 const focusFirst=()=>{const i=ED.rows.findIndex(r=>!filled(r));if(i<0)$('#pAddRow').focus();else focusRow(i)};
 function focusRow(i,f='a'){const el=pRows.querySelector(`.brow[data-i="${i}"] [data-f="${f}"]`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
@@ -745,25 +803,36 @@ pLabel.addEventListener('input',()=>{edit(kd=>{const t=pLabel.value.trim();if(t)
 $('#pReset').innerHTML=ic('reset');
 $('#pReset').onclick=()=>{edit(kd=>{delete kd.label;delete kd.hideLabel});ED.typed=false;fillEditor();$('#pKey').textContent=defLabel(ED.keyId)||'Key';pLabel.focus()};
 pVis.onchange=()=>{edit(kd=>{if(pVis.checked)delete kd.hideLabel;else kd.hideLabel=true});ED.typed=false;fillEditor()};
-$('#pColors').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;edit(kd=>{if(b.dataset.c==='none')delete kd.color;else kd.color=b.dataset.c});ED.typed=false;fillEditor()};
+$('#pColors').onclick=e=>{if(e.target.closest('.pick')){const c=curKey();if(!c)return;const m=c.m,kid=ED.keyId,prev=c.kd.color;let dirty=false;
+  const put=h=>{const kd=keyData(m,kid);if(h)kd.color=h;else delete kd.color;tidy(m,kid);const v=views.get(m.id);if(v)draw(v);if(ED&&ED.mapId===m.id&&ED.keyId===kid)renderSwatches(m.keys[kid]||{})};
+  openPicker({initial:isHex(prev)?prev:COLOR[prev]?toHex(T.kc[prev].bg):UI.recent[0],title:`${keyName(kid)} color`,anchor:pop,
+   onLive:h=>{if(!dirty){checkpoint();dirty=true}put(h)},onPick:h=>{if(!dirty)checkpoint();put(h);touch();save()},onCancel:()=>{if(dirty){put(prev);H.u.pop();renderUndo()}}});return}const b=e.target.closest('[data-c]');if(!b)return;edit(kd=>{if(b.dataset.c==='none')delete kd.color;else kd.color=b.dataset.c});ED.typed=false;fillEditor()};
 $('#pClear').onclick=()=>{edit(kd=>{for(const p in kd)delete kd[p]});ED.typed=false;fillEditor();focusRow(0)};
 $('#pDone').onclick=$('#pClose').onclick=closeEditor;
-function step(d){const c=curKey();if(!c)return;const ks=c.v.L.keys,i=ks.findIndex(k=>k.id===ED.keyId);ED.keyId=ks[(i+d+ks.length)%ks.length].id;ED.typed=false;fillEditor();placePop();draw(c.v);focusFirst()}
+function step(d){const c=curKey();if(!c)return;const ks=c.v.L.keys,i=ks.findIndex(k=>k.id===ED.keyId);ED.keyId=ks[(i+d+ks.length)%ks.length].id;ED.typed=false;ED.pinned=true;fillEditor();clampPop();draw(c.v);focusFirst()}
 $('#pPrev').onclick=()=>step(-1);$('#pNext').onclick=()=>step(1);
-function placePop(){if(!ED||pop.hidden)return;const v=views.get(ED.mapId);const r=v&&keyRect(v,ED.keyId);if(!r)return;const vw=innerWidth,vh=innerHeight;
+function clampPop(){if(pop.hidden||pop.classList.contains('sheet'))return;const pw=pop.offsetWidth,ph=pop.offsetHeight;pop.style.left=clamp(parseFloat(pop.style.left)||0,8,innerWidth-pw-8)+'px';pop.style.top=clamp(parseFloat(pop.style.top)||0,8,innerHeight-ph-8)+'px'}
+function placePop(){if(!ED||pop.hidden)return;if(ED.pinned&&innerWidth>=600&&innerHeight>=420){pop.classList.remove('sheet');clampPop();return}const v=views.get(ED.mapId);const r=v&&keyRect(v,ED.keyId);if(!r)return;const vw=innerWidth,vh=innerHeight;
  if(vw<600||vh<420){pop.classList.add('sheet');return}pop.classList.remove('sheet');const pw=pop.offsetWidth,ph=pop.offsetHeight;let left=r.left+r.width/2-pw/2,top;
  if(r.bottom+8+ph<=vh-8)top=r.bottom+8;else if(r.top-8-ph>=8)top=r.top-8-ph;else{top=r.top+r.height/2-ph/2;left=r.right+10+pw<=vw-8?r.right+10:r.left-10-pw}
  pop.style.left=clamp(left,8,vw-pw-8)+'px';pop.style.top=clamp(top,8,vh-ph-8)+'px'}
 $('#maps').addEventListener('scroll',()=>placePop(),{passive:true});
+{const ph=$('.pop-h',pop);let drag=null;
+ ph.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||pop.classList.contains('sheet'))return;e.preventDefault();const r=pop.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};try{ph.setPointerCapture(e.pointerId)}catch(_){}pop.classList.add('dragging')});
+ ph.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const pw=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=clamp(e.clientX-drag.dx,8,innerWidth-pw-8)+'px';pop.style.top=clamp(e.clientY-drag.dy,8,innerHeight-h-8)+'px';if(ED)ED.pinned=true});
+ const end=()=>{if(drag){drag=null;pop.classList.remove('dragging')}};ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end)}
 addEventListener('resize',()=>placePop());
-D.addEventListener('pointerdown',e=>{if(ED&&!pop.contains(e.target)&&e.target.tagName!=='CANVAS'&&!$('#menu').contains(e.target))closeEditor()},true);
+D.addEventListener('pointerdown',e=>{if(ED&&!pop.contains(e.target)&&e.target.tagName!=='CANVAS'&&!$('#menu').contains(e.target)&&modal.hidden&&!e.target.closest('#cpk'))closeEditor()},true);
 
 /* ---------- paint mode ---------- */
-function setPaint(c){PAINT=c&&PAINT!==c?c:null;closeEditor();D.body.classList.toggle('painting',!!PAINT);renderPalette();const pb=$('#paintbar');
- if(PAINT){const C=COLOR[PAINT];pb.innerHTML=`<span class="dot${C?'':' none'}" style="--c:${C?C.tok:'transparent'}"></span><span>Painting ${C?C.name.toLowerCase():'default (no color)'}. Click or drag across keys.</span><button id="pbDone">Done</button>`;$('#pbDone').onclick=()=>setPaint(null);pb.hidden=false}else pb.hidden=true;
+function setPaint(c){PAINT=c&&PAINT!==c?c:null;if(PAINT){UI.lastPaint=PAINT;saveUI()}closeEditor();D.body.classList.toggle('painting',!!PAINT);renderPalette();const pb=$('#paintbar');
+ if(PAINT){const C=PAINT!=='none';pb.innerHTML=`<span class="dot${C?'':' none'}" style="--c:${colTok(PAINT)}"></span><span>Painting ${C?(COLOR[PAINT]?colName(PAINT).toLowerCase():colName(PAINT)):'default (no color)'}. Click or drag across keys.</span><button id="pbDone">Done</button>`;$('#pbDone').onclick=()=>setPaint(null);pb.hidden=false}else pb.hidden=true;
  views.forEach(v=>{v.cv.style.cursor=PAINT?'crosshair':'default'});redrawAll()}
-function renderPalette(){const C=COLOR[PAINT],b=$('#brushBtn');b.innerHTML=ic('brush')+(PAINT?`<i class="${C?'':'none'}" style="--c:${C?C.tok:'transparent'}"></i>`:'');b.setAttribute('aria-pressed',!!PAINT);b.title=PAINT?`Painting ${C?C.name.toLowerCase():'default'}. Click to change`:'Paint keys'}
-$('#brushBtn').onclick=()=>toggleMenu($('#brushBtn'),[{head:'Paint keys'},...[{id:'none',name:'Default (no color)'},...COLORS].map(c=>({label:c.name,dot:c.tok||'none',checked:PAINT===c.id,onClick:()=>setPaint(c.id)})),...(PAINT?[{sep:1},{label:'Stop painting',icon:'x',onClick:()=>setPaint(null)}]:[])]);
+function renderPalette(){const C=PAINT&&PAINT!=='none',b=$('#brushBtn');b.innerHTML=ic('brush')+(PAINT?`<i class="${C?'':'none'}" style="--c:${C?colTok(PAINT):'transparent'}"></i>`:'');b.setAttribute('aria-pressed',!!PAINT);b.title=PAINT?`Painting ${C?colName(PAINT).toLowerCase():'default'}. Click to change`:'Paint keys'}
+$('#brushBtn').onclick=()=>toggleMenu($('#brushBtn'),[{head:'Paint keys'},...[{id:'none',name:'Default (no color)'},...COLORS].map(c=>({label:c.name,dot:c.tok||'none',checked:PAINT===c.id,onClick:()=>setPaint(c.id)})),
+ ...(UI.recent.length?[{sep:1},{head:'Recent colors'},...UI.recent.slice(0,5).map(h=>({label:h.toUpperCase(),dot:h,checked:PAINT===h,onClick:()=>setPaint(h)}))]:[]),{sep:1},
+ {label:'Custom color…',icon:'pipette',onClick:()=>{const prev=PAINT,to=c=>{if(PAINT!==c){PAINT=null;setPaint(c)}};openPicker({initial:isHex(PAINT)?PAINT:UI.recent[0],title:'Paint color',anchor:$('#brushBtn'),onLive:to,onPick:to,onCancel:()=>prev?to(prev):setPaint(null)})}},
+ ...(PAINT?[{label:'Stop painting',icon:'x',onClick:()=>setPaint(null)}]:[])]);
 
 /* ---------- menus, dialogs, toast ---------- */
 const menu=$('#menu');let menuAnchor=null;
@@ -901,18 +970,18 @@ $('#profileBtn').onclick=()=>toggleMenu($('#profileBtn'),[{head:'Profiles'},...S
  {label:'Import from HTML…',icon:'upload',onClick:()=>fileIn.click()},{label:'Download as HTML',icon:'download',onClick:()=>exportHtml()},{sep:1},
  {label:'Delete profile',icon:'trash',danger:true,onClick:delProfile},{foot:syncText()}],'right');
 $('#moreBtn').onclick=()=>toggleMenu($('#moreBtn'),[{label:'Add map',icon:'plus',onClick:addMap},{sep:1},{head:'Export'},{label:'Profile file',hint:'.html',icon:'file',onClick:()=>exportHtml()},{label:prof().maps.length>1?'All maps as one image':'Map as image',hint:'.png',icon:'image',onClick:()=>exportPng(prof().maps)},{label:'Import a profile…',icon:'upload',onClick:()=>fileIn.click()},{sep:1},{head:'Theme'},
- ...[['system','System','monitor'],['light','Light','sun'],['dark','Dark','moon'],['cyber','Cyberpunk','zap']].map(([id,label,icon])=>({label,icon,checked:UI.theme===id,onClick:()=>setTheme(id)}))],'right');
+ ...[['system','System','monitor'],['light','Light','sun'],['dark','Dark','moon'],['cyber','Cyberpunk','zap']].map(([id,label,icon])=>({label,icon,checked:UI.theme===id,onClick:()=>setTheme(id)})),{sep:1},{label:'Keyboard shortcuts',icon:'help',hint:'?',onClick:showHelp}],'right');
 
 D.addEventListener('keydown',e=>{const tg=e.target.tagName,typing=tg==='INPUT'||tg==='TEXTAREA';
- if(e.key==='Escape'){if(!$('#sMapList').hidden){$('#sMapList').hidden=true;$('#sMaps').focus();return}if(!menu.hidden){closeMenu();menuAnchor?.focus?.();return}if(!modal.hidden){closeModal(null);return}if(ED){const v=views.get(ED.mapId);closeEditor();v?.cv.focus({preventScroll:true});return}if(PAINT){setPaint(null);return}if(UI.focus){setFocus(null);return}}
+ if(e.key==='Escape'){if(!$('#sMapList').hidden){$('#sMapList').hidden=true;$('#sMaps').focus();return}if(!menu.hidden){closeMenu();menuAnchor?.focus?.();return}if(!modal.hidden){closeModal(null);return}if(CPK){CPK.cancel();return}if(ED){const v=views.get(ED.mapId);closeEditor();v?.cv.focus({preventScroll:true});return}if(PAINT){setPaint(null);return}if(UI.focus){setFocus(null);return}}
  if(ED&&pop.contains(e.target)&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();closeEditor();return}
  if((e.metaKey||e.ctrlKey)&&!typing&&modal.hidden){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='y'){e.preventDefault();redo()}}});
 
 /* ---------- toolbar hiding + full screen map ---------- */
-const UIK=LS+':ui';let UI={focus:null,side:false,group:'key',sel:{},theme:'system'};try{const u=JSON.parse(localStorage.getItem(UIK)||'{}');UI.theme=['light','dark','cyber'].includes(u.theme)?u.theme:'system';UI.focus=typeof u.focus==='string'?u.focus:null;UI.side=!!u.side;UI.group=u.group==='map'?'map':'key';UI.sel=u.sel&&typeof u.sel==='object'?u.sel:{};UI.empty=!!u.empty;UI.fboard=!!u.fboard;UI.conf=u.conf!==false}catch(e){}
+const UIK=LS+':ui';let UI={focus:null,side:false,group:'key',sel:{},theme:'system'};try{const u=JSON.parse(localStorage.getItem(UIK)||'{}');UI.theme=['light','dark','cyber'].includes(u.theme)?u.theme:'system';UI.focus=typeof u.focus==='string'?u.focus:null;UI.side=!!u.side;UI.group=u.group==='map'?'map':'key';UI.sel=u.sel&&typeof u.sel==='object'?u.sel:{};UI.empty=!!u.empty;UI.fboard=!!u.fboard;UI.conf=u.conf!==false;UI.recent=Array.isArray(u.recent)?u.recent.filter(isHex).slice(0,12):[];UI.cfmt=['hex','rgb','hsl','hsv'].includes(u.cfmt)?u.cfmt:'hex';UI.lastPaint=u.lastPaint==='none'||validColor(u.lastPaint)?u.lastPaint:null}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const xb=$('#exitbar');
-function applyTheme(){const r=D.documentElement;if(UI.theme==='system')r.removeAttribute('data-bx');else r.setAttribute('data-bx',UI.theme)}
+function applyTheme(){requestAnimationFrame(()=>typeof fitNames==='function'&&fitNames());const r=D.documentElement;if(UI.theme==='system')r.removeAttribute('data-bx');else r.setAttribute('data-bx',UI.theme)}
 function setTheme(t){UI.theme=t;saveUI();applyTheme()}
 applyTheme();
 function applyUI(){const P=prof(),f=P.maps.find(m=>m.id===UI.focus);if(UI.focus&&!f)UI.focus=null;
@@ -933,7 +1002,7 @@ const ctip=D.createElement('div');ctip.className='ctip';ctip.hidden=true;D.body.
 const keyName=id=>defLabel(id)||id.replace(/([a-z])([A-Z0-9])/g,'$1 $2');
 const selMaps=()=>{const P=prof(),sel=UI.sel[P.id];return Array.isArray(sel)?P.maps.filter(m=>sel.includes(m.id)):P.maps};
 function applySide(){side.hidden=!UI.side;D.body.classList.toggle('side-on',UI.side);const b=$('#sideBtn');b.setAttribute('aria-pressed',UI.side);b.title=UI.side?'Hide the bindings panel':'Show the bindings panel';b.setAttribute('aria-label',b.title)}
-function lockSide(){const lock=!!UI.focus;side.classList.toggle('locked',lock);for(const el of side.querySelectorAll('input,button'))el.disabled=lock}
+function lockSide(){const lock=!!UI.focus;side.classList.toggle('locked',lock);for(const el of side.querySelectorAll('input,button'))el.disabled=lock||el.type==='checkbox'&&el.hasAttribute('data-lk')}
 function setSide(on){UI.side=on;saveUI();applySide();sML.hidden=true;if(on)renderSide();if(UI.fboard&&sQ.trim())redrawAll()}
 function alignSide(){if(side.hidden)return;const sb=sList.offsetWidth-sList.clientWidth;side.style.setProperty('--sr',Math.max(12,sb)+'px');sList.style.paddingRight=Math.max(0,12-sb)+'px'}
 new ResizeObserver(()=>alignSide()).observe(sList);
@@ -952,11 +1021,12 @@ function renderSide(){if(!UI.side)return;const P=prof(),maps=selMaps(),byKey=UI.
  n=ent.filter(e=>e.b).length;const nc=ent.filter(e=>e.b&&CF.has(e.m.id+'|'+e.id+'|'+e.i)).length;$('#sCnt').textContent=(n?`${n} binding${n===1?'':'s'}`:'')+(nc?` · ${nc} conflict${nc===1?'':'s'}`:'');sList.classList.toggle('multi',multi);
  if(!maps.length){sList.innerHTML='<div class="s-empty">Choose at least one map to list.</div>';return}
  if(!ent.length){sList.innerHTML=`<div class="s-empty">${q?'Nothing matches that search.':'No bindings yet. Click a key on a map, or turn on “Unused keys” to add them here.'}</div>`;return}
- const tcell=e=>{const inp=`<input class="sf trig" data-f="t" value="${esc(e.b.t||'')}" placeholder="–" aria-label="Trigger" autocomplete="off" spellcheck="false" maxlength="200">`,c=CF.get(e.m.id+'|'+e.id+'|'+e.i);
+ const RO=e=>e.m.locked?' readonly data-lk':'',LKX=`<span class="icon rm lk" title="This map is locked" aria-label="Map is locked">${ic('lock')}</span>`;
+ const tcell=e=>{const inp=`<input class="sf trig" data-f="t" value="${esc(e.b.t||'')}" placeholder="–" aria-label="Trigger" autocomplete="off" spellcheck="false" maxlength="200"${RO(e)}>`,c=CF.get(e.m.id+'|'+e.id+'|'+e.i);
   return c?`<div class="tc bad">${inp}<span class="cfx" tabindex="0" role="img" aria-label="${esc(`Conflict: same key and trigger as ${c.o.join(', ')}`)}" data-k="${esc(keyName(e.id))}" data-t="${esc(c.t)}" data-o="${esc(c.o.join('\n'))}">${ic('warn')}</span></div>`:inp};
- const row=e=>!e.b?`<div class="sr new" data-m="${e.m.id}" data-k="${esc(e.id)}" data-i="-1"><span></span><input class="sf" data-f="a" value="" placeholder="Add action" aria-label="Add an action to ${esc(keyName(e.id))}" autocomplete="off" maxlength="200"><input class="sf trig" data-f="t" value="" aria-label="Trigger" autocomplete="off" spellcheck="false" maxlength="200">${multi?`<span class="smap" title="${esc(e.m.name)}">${esc(e.m.name)}</span>`:''}<span class="rm"></span></div>`:`<div class="sr${e.b.hide?' off':''}" data-m="${e.m.id}" data-k="${esc(e.id)}" data-i="${e.i}"><input type="checkbox" class="cb"${e.b.hide?'':' checked'} aria-label="Show on the key"><input class="sf" data-f="a" value="${esc(e.b.a||'')}" placeholder="Action" aria-label="Action" autocomplete="off" maxlength="200">${tcell(e)}${multi?`<span class="smap" title="${esc(e.m.name)}">${esc(e.m.name)}</span>`:''}<button class="icon rm" type="button" title="Remove binding" aria-label="Remove binding">${ic('x')}</button></div>`;
+ const row=e=>!e.b?`<div class="sr new${e.m.locked?' lkd':''}" data-m="${e.m.id}" data-k="${esc(e.id)}" data-i="-1"><span></span><input class="sf" data-f="a" value="" placeholder="${e.m.locked?'':'Add action'}" aria-label="Add an action to ${esc(keyName(e.id))}" autocomplete="off" maxlength="200"${RO(e)}><input class="sf trig" data-f="t" value="" aria-label="Trigger" autocomplete="off" spellcheck="false" maxlength="200"${RO(e)}>${multi?`<span class="smap" title="${esc(e.m.name)}">${esc(e.m.name)}</span>`:''}${e.m.locked?LKX:'<span class="rm"></span>'}</div>`:`<div class="sr${e.b.hide?' off':''}${e.m.locked?' lkd':''}" data-m="${e.m.id}" data-k="${esc(e.id)}" data-i="${e.i}"><input type="checkbox" class="cb"${e.b.hide?'':' checked'} aria-label="Show on the key"${e.m.locked?' disabled data-lk':''}><input class="sf" data-f="a" value="${esc(e.b.a||'')}" placeholder="Action" aria-label="Action" autocomplete="off" maxlength="200"${RO(e)}>${tcell(e)}${multi?`<span class="smap" title="${esc(e.m.name)}">${esc(e.m.name)}</span>`:''}${e.m.locked?LKX:`<button class="icon rm" type="button" title="Remove binding" aria-label="Remove binding">${ic('x')}</button>`}</div>`;
  const head=(es,mid)=>{const id=es[0].id,cust=[...new Set(es.map(e=>e.m.keys[id]?.label).filter(Boolean))];
-  return`<div class="sk" data-m="${es[0].m.id}" data-k="${esc(id)}"><button class="sk-name" type="button" data-m="${es[0].m.id}" data-k="${esc(id)}" title="Open this key's editor">${esc(keyName(id))}</button>${cust.length?`<span class="sk-cust">(${esc(cust.join(', '))})</span>`:''}<div class="grow"></div><button class="icon rm skadd" type="button" data-k="${esc(id)}" data-ms="${[...new Set(es.map(e=>e.m.id))].join(',')}" title="Add a binding to ${esc(keyName(id))}" aria-label="Add a binding to ${esc(keyName(id))}">${ic('plus')}</button></div>`+es.map(row).join('')};
+  return`<div class="sk" data-m="${es[0].m.id}" data-k="${esc(id)}"><button class="sk-name" type="button" data-m="${es[0].m.id}" data-k="${esc(id)}" title="Open this key's editor">${esc(keyName(id))}</button>${cust.length?`<span class="sk-cust">(${esc(cust.join(', '))})</span>`:''}<div class="grow"></div>${(ms=>ms.length?`<button class="icon rm skadd" type="button" data-k="${esc(id)}" data-ms="${ms.join(',')}" title="Add a binding to ${esc(keyName(id))}" aria-label="Add a binding to ${esc(keyName(id))}">${ic('plus')}</button>`:`<span class="icon rm skadd lk" title="This map is locked" aria-label="Map is locked">${ic('lock')}</span>`)([...new Set(es.filter(e=>!e.m.locked).map(e=>e.m.id))])}</div>`+es.map(row).join('')};
  const groupKeys=(list,mid)=>{const g=new Map();for(const e of list){if(!g.has(e.id))g.set(e.id,[]);g.get(e.id).push(e)}return[...g.values()].map(es=>head(es,mid)).join('')};
  const th=`<div class="sth"><div>Show</div><div>Action</div><div>Trigger</div>${multi?'<div>Map</div>':''}<div></div></div>`;
  if(UI.focus)requestAnimationFrame(lockSide);
@@ -977,7 +1047,7 @@ sList.addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('c
  const c=sideRef(t);if(!c)return;if(t.checked)delete c.b.hide;else c.b.hide=true;touch();save();redrawMap(c.m);renderSide();refocus(`.sr[data-m="${c.m.id}"][data-k="${window.CSS.escape(c.id)}"][data-i="${c.i}"] .cb`)});
 function addBind(mid,kid){const m=prof().maps.find(x=>x.id===mid);if(!m)return;checkpoint();const kd=keyData(m,kid);(kd.binds||(kd.binds=[])).push({a:''});const i=kd.binds.length-1;touch();saveLocal();scheduleFlush();
  renderSide();const f=sList.querySelector(`.sr[data-m="${mid}"][data-k="${window.CSS.escape(kid)}"][data-i="${i}"] .sf[data-f="a"]`);if(f){f.focus();sTyped=f;f.scrollIntoView({block:'nearest'})}}
-sList.addEventListener('click',e=>{const ad=e.target.closest('.skadd');if(ad){const ms=ad.dataset.ms.split(','),k=ad.dataset.k;if(ms.length===1)addBind(ms[0],k);else toggleMenu(ad,[{head:'Add to which map?'},...ms.map(id=>({label:prof().maps.find(m=>m.id===id)?.name||'Map',icon:'plus',onClick:()=>addBind(id,k)}))],'right');return}
+sList.addEventListener('click',e=>{if(e.target.closest('.lk'))return;const ad=e.target.closest('.skadd');if(ad){const ms=ad.dataset.ms.split(','),k=ad.dataset.k;if(ms.length===1)addBind(ms[0],k);else toggleMenu(ad,[{head:'Add to which map?'},...ms.map(id=>({label:prof().maps.find(m=>m.id===id)?.name||'Map',icon:'plus',onClick:()=>addBind(id,k)}))],'right');return}
  const rm=e.target.closest('.rm');if(rm){const c=sideRef(rm);if(!c)return;checkpoint();c.kd.binds.splice(c.i,1);if(!c.kd.binds.length)delete c.kd.binds;tidy(c.m,c.id);touch();save();redrawMap(c.m);renderSide();return}
  const nb=e.target.closest('.sk-name');if(nb){const v=views.get(nb.dataset.m);if(!v)return;if(UI.focus&&UI.focus!==v.map.id)setFocus(null);v.sec.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>openEditor(nb.dataset.m,nb.dataset.k),250)}});
 function setHL(mid,kid){if(hl&&(hl.m!==mid||hl.k!==kid)){const v=views.get(hl.m);if(v&&v.hover===hl.k){v.hover=null;draw(v)}hl=null}if(mid){const v=views.get(mid);if(v&&v.hover!==kid){v.hover=kid;draw(v)}hl={m:mid,k:kid}}}
@@ -1006,15 +1076,84 @@ sML.addEventListener('change',e=>{const P=prof();let ids;if(e.target.hasAttribut
 D.addEventListener('pointerdown',e=>{if(!sML.hidden&&!sML.contains(e.target)&&!$('#sMaps').contains(e.target)){sML.hidden=true;$('#sMaps').setAttribute('aria-expanded','false')}},true);
 applySide();lockSide();
 
-/* ---------- find a key by holding it ---------- */
-let HK=null;const fkClear=()=>{if(HK){clearTimeout(HK.t);HK=null}};
-D.addEventListener('keydown',e=>{if(e.repeat)return;if(HK&&HK.code!==e.code){fkClear();return}
- const t=e.target,typing=!!t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
- if(typing||UI.focus||ED||!modal.hidden||!menu.hidden||((e.ctrlKey||e.metaKey||e.altKey)&&!/^(Control|Meta|Alt|OS)/.test(e.code)))return;
- const code=e.code;HK={code,t:setTimeout(()=>{HK=null;findKey(code)},500)}},true);
-D.addEventListener('keyup',e=>{if(HK&&HK.code===e.code)fkClear()},true);addEventListener('blur',fkClear);
-function findKey(code){if(UI.focus||ED||!modal.hidden)return;const id={OSLeft:'MetaLeft',OSRight:'MetaRight'}[code]||code,P=prof(),host=$('#maps').getBoundingClientRect();let best=null,bv=-1;
- for(const m of P.maps){const v=views.get(m.id);if(!v||!view(m).ids.has(id))continue;const r=v.sec.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,host.bottom)-Math.max(r.top,host.top));if(vis>bv){bv=vis;best=v}}
+/* ---------- color picker ---------- */
+const cvx=D.createElement('canvas').getContext('2d');
+const toHex=c=>{cvx.fillStyle='#000';cvx.fillStyle=c;const v=cvx.fillStyle;if(isHex(v))return v;const m=v.match(/[\d.]+/g);return m?rgbHex(+m[0],+m[1],+m[2]):'#000000'};
+const hsv2rgb=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return[f(5)*255,f(3)*255,f(1)*255]};
+const rgb2hsv=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx]};
+const hsv2hsl=(h,s,v)=>{const l=v*(1-s/2);return[h,l===0||l===1?0:(v-l)/Math.min(l,1-l),l]},hsl2hsv=(h,s,l)=>{const v=l+s*Math.min(l,1-l);return[h,v?2*(1-l/v):0,v]};
+/* a small floating picker: changes show live; Use keeps them, Cancel / Esc puts things back */
+let CPK=null;
+function openPicker({initial,title='Custom color',anchor,onLive,onPick,onCancel}){CPK?.cancel();let[h,sa,va]=rgb2hsv(...hexRgb(isHex(initial)?initial:'#4f6bed'));let fmt=UI.cfmt||'hex',ready=false;
+ const eye='EyeDropper'in window,el=D.createElement('div');el.id='cpk';el.className='pop cpk';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
+ el.innerHTML=`<div class="pop-h cpk-h"><span class="cpk-t">${esc(title)}</span><div class="grow"></div><button class="icon" type="button" data-a="" title="Cancel (Esc)" aria-label="Cancel">${ic('x')}</button></div>
+  <div class="cp-sv" tabindex="0" role="slider" aria-label="Saturation and brightness"><i class="cp-dot"></i></div>
+  <div class="cp-row">${eye?`<button class="icon cp-eye" type="button" title="Pick a color from the screen" aria-label="Pick a color from the screen">${ic('pipette')}</button>`:''}<div class="cp-hue" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360"><i class="cp-th"></i></div><span class="cp-prev" aria-hidden="true"></span></div>
+  <div class="cp-row"><select class="inp cp-fmt" aria-label="Color format">${['hex','rgb','hsl','hsv'].map(f=>`<option value="${f}"${f===fmt?' selected':''}>${f.toUpperCase()}</option>`).join('')}</select><div class="cp-fields"></div></div>
+  <div class="cp-grid"></div>
+  <div class="cpk-f"><button class="btn sm" type="button" data-a="">Cancel</button><button class="btn primary sm" type="button" data-a="ok">Use</button></div>`;
+ D.body.append(el);
+ const q=x=>el.querySelector(x),sv=q('.cp-sv'),dot=q('.cp-dot'),hue=q('.cp-hue'),th=q('.cp-th'),prev=q('.cp-prev'),fl=q('.cp-fields'),grid=q('.cp-grid');
+ const hex=()=>rgbHex(...hsv2rgb(h,sa,va));
+ const fieldVals=()=>{const[r,g,b]=hsv2rgb(h,sa,va).map(Math.round);if(fmt==='rgb')return[r,g,b];if(fmt==='hsl'){const[a,s2,l]=hsv2hsl(h,sa,va);return[Math.round(a),Math.round(s2*100),Math.round(l*100)]}if(fmt==='hsv')return[Math.round(h),Math.round(sa*100),Math.round(va*100)];return[hex().toUpperCase()]};
+ const labs={hex:['Hex'],rgb:['Red','Green','Blue'],hsl:['Hue','Saturation %','Lightness %'],hsv:['Hue','Saturation %','Value %']},maxs={rgb:[255,255,255],hsl:[360,100,100],hsv:[360,100,100]};
+ const fillFields=skip=>{const vs=fieldVals();fl.querySelectorAll('input').forEach((x,i)=>{if(x!==skip)x.value=vs[i]})};
+ const buildFields=()=>{fl.className='cp-fields n'+labs[fmt].length;fl.innerHTML=labs[fmt].map((l,i)=>`<input class="inp" data-i="${i}" ${fmt==='hex'?'maxlength="7" spellcheck="false"':'inputmode="numeric" maxlength="3"'} aria-label="${l}" title="${l}">`).join('');fillFields()};
+ let last=null;const paint=skip=>{sv.style.setProperty('--hue',`hsl(${h} 100% 50%)`);dot.style.left=sa*100+'%';dot.style.top=(1-va)*100+'%';th.style.left=h/360*100+'%';hue.setAttribute('aria-valuenow',Math.round(h));
+  const x=hex();prev.style.background=x;dot.style.background=x;fillFields(skip);grid.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===x));if(ready&&x!==last){last=x;onLive?.(x)}};
+ const setHex=x=>{[h,sa,va]=rgb2hsv(...hexRgb(x));paint()};
+ grid.innerHTML=UI.recent.map(x=>`<button class="sw" type="button" data-h="${x}" style="--c:${x}" title="${x.toUpperCase()}" aria-label="${x.toUpperCase()}"></button>`).join('');grid.hidden=!UI.recent.length;
+ const drag=(t,fn)=>{t.addEventListener('pointerdown',e=>{e.preventDefault();t.focus();try{t.setPointerCapture(e.pointerId)}catch(_){}const mv=ev=>{const r=t.getBoundingClientRect();fn(clamp((ev.clientX-r.left)/r.width,0,1),clamp((ev.clientY-r.top)/r.height,0,1));paint()};mv(e);
+  const up=()=>{t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up)};t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)})};
+ drag(sv,(x,y)=>{sa=x;va=1-y});drag(hue,x=>{h=Math.min(x*360,359.9)});
+ sv.addEventListener('keydown',e=>{const st=e.shiftKey?.1:.01,k=e.key;if(k==='ArrowLeft')sa=clamp(sa-st,0,1);else if(k==='ArrowRight')sa=clamp(sa+st,0,1);else if(k==='ArrowUp')va=clamp(va+st,0,1);else if(k==='ArrowDown')va=clamp(va-st,0,1);else return;e.preventDefault();paint()});
+ hue.addEventListener('keydown',e=>{const st=e.shiftKey?10:1;if(e.key==='ArrowLeft'||e.key==='ArrowDown')h=(h-st+360)%360;else if(e.key==='ArrowRight'||e.key==='ArrowUp')h=(h+st)%360;else return;e.preventDefault();paint()});
+ q('.cp-fmt').onchange=e=>{fmt=e.target.value;UI.cfmt=fmt;saveUI();buildFields()};
+ fl.addEventListener('input',e=>{const x=e.target;if(fmt==='hex'){let v=x.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-f]{3}$/i.test(v))v='#'+[...v.slice(1)].map(c=>c+c).join('');if(isHex(v)){[h,sa,va]=rgb2hsv(...hexRgb(v));paint(x)}return}
+  const vs=[...fl.querySelectorAll('input')].map((y,i)=>clamp(parseFloat(y.value)||0,0,maxs[fmt][i]));
+  if(fmt==='rgb')[h,sa,va]=rgb2hsv(...vs);else if(fmt==='hsl')[h,sa,va]=hsl2hsv(vs[0]%360,vs[1]/100,vs[2]/100);else[h,sa,va]=[vs[0]%360,vs[1]/100,vs[2]/100];paint(x)});
+ fl.addEventListener('focusout',()=>fillFields());fl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done(true)}});
+ const done=ok=>{if(CPK!==api)return;CPK=null;el.remove();if(ok){const x=hex();pushRecent(x);onPick?.(x)}else onCancel?.()};const api={cancel:()=>done(false),el};CPK=api;
+ el.addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(b)return setHex(b.dataset.h);if(e.target.closest('.cp-eye')){try{const r=await new EyeDropper().open();if(r?.sRGBHex)setHex(toHex(r.sRGBHex))}catch(_){}return}
+  const a=e.target.closest('[data-a]');if(a)done(a.dataset.a==='ok')});
+ el.addEventListener('dblclick',e=>{const b=e.target.closest('[data-h]');if(b){setHex(b.dataset.h);done(true)}});
+ /* drag by the header, like the key editor */
+ {const hd=q('.cpk-h');let dg=null;hd.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;e.preventDefault();const r=el.getBoundingClientRect();dg={dx:e.clientX-r.left,dy:e.clientY-r.top};try{hd.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging')});
+  hd.addEventListener('pointermove',e=>{if(!dg)return;el.style.left=clamp(e.clientX-dg.dx,8,innerWidth-el.offsetWidth-8)+'px';el.style.top=clamp(e.clientY-dg.dy,8,innerHeight-el.offsetHeight-8)+'px'});
+  const end=()=>{dg=null;el.classList.remove('dragging')};hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end)}
+ buildFields();paint();ready=true;last=hex();
+ /* place beside the anchor (the key editor or the paint button) */
+ const w=el.offsetWidth,ht=el.offsetHeight,ar=anchor?.getBoundingClientRect?.();let L=innerWidth-w-16,Tp=70;
+ if(ar){if(anchor===pop){L=ar.right+10+w<=innerWidth-8?ar.right+10:ar.left-10-w;Tp=ar.top}else{L=ar.right-w;Tp=ar.bottom+8}}
+ el.style.left=clamp(L,8,innerWidth-w-8)+'px';el.style.top=clamp(Tp,8,innerHeight-ht-8)+'px';requestAnimationFrame(()=>sv.focus({preventScroll:true}));return api}
+
+/* ---------- shortcuts (tap) + find a key (hold) ---------- */
+let HK=null;const hkClear=()=>{if(HK){clearTimeout(HK.t);HK=null}},MODK=/^(Shift|Control|Alt|Meta|OS)/;
+D.addEventListener('keydown',e=>{if(e.repeat)return;const t=e.target,typing=!!t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+ if(typing||ED||CPK||!modal.hidden||!menu.hidden){hkClear();return}
+ if(!MODK.test(e.code)&&(e.ctrlKey||e.metaKey||e.altKey)){hkClear();return}
+ if(e.key==='?'){hkClear();e.preventDefault();showHelp();return}
+ if(HK&&HK.code!==e.code){const sh=/^Shift/.test(HK.code);hkClear();if(!sh)return}
+ const code=e.code;HK={code,at:performance.now(),t:setTimeout(()=>{HK=null;findKey(code)},500)}},true);
+D.addEventListener('keyup',e=>{if(!HK||HK.code!==e.code)return;const quick=performance.now()-HK.at<500;hkClear();if(quick)tapKey(e.code)},true);addEventListener('blur',hkClear);
+function inView(pred=()=>true){const host=$('#maps').getBoundingClientRect();let best=null,bv=-1;for(const m of prof().maps){const v=views.get(m.id);if(!v||!pred(m))continue;const r=v.sec.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,host.bottom)-Math.max(r.top,host.top));if(vis>bv){bv=vis;best=v}}return best&&{v:best,vis:bv}}
+function tapKey(code){const v=UI.focus?views.get(UI.focus):inView()?.v;
+ switch(code){case'KeyF':if(UI.focus)setFocus(null);else if(v)setFocus(v.map.id);break;
+  case'KeyS':setSide(!UI.side);break;
+  case'KeyP':if(PAINT)setPaint(null);else if(!UI.focus)setPaint(UI.lastPaint||'red');break;
+  case'KeyL':if(v)toggleLock(v.map);break;
+  case'KeyN':if(!UI.focus)addMap();break}}
+function focusSearch(){if(UI.focus)return;if(!UI.side)setSide(true);requestAnimationFrame(()=>{const i=$('#sSearch');i.focus();i.select()})}
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent),MODN=MAC?'⌘':'Ctrl';
+function showHelp(){const K=(...a)=>a.map(x=>`<kbd class="kbd">${esc(x)}</kbd>`).join(''),row=(d,k)=>`<div class="hrow"><span>${d}</span><span>${k}</span></div>`,tg=t=>`<span class="tag">${esc(t)}</span>`;
+ const d=openModal(head('Keyboard shortcuts','Letter shortcuts work on a quick tap. Hold a key for half a second to find it instead. Shortcuts are off while you type.')+`<div class="hgrid">
+ <div><h3>General</h3>${row('Show this sheet',K('?'))}${row('Show / hide the sidebar',K('S'))}${row('Paint with the last color (P again stops)',K('P'))}${row('Add a map',K('N'))}${row('Undo',K(MODN,'Z'))}${row('Redo',K(MODN,'Shift','Z')+' or '+K(MODN,'Y'))}${row('Close menus, editor, full screen',K('Esc'))}</div>
+ <div><h3>Maps</h3>${row('Find a key on the map',K('Hold any key'))}${row('Full screen (map in view)',K('F'))}${row('Lock / unlock (map in view)',K('L'))}${row('Edit keys from the keyboard',K('Tab')+' to a map, '+K('Enter'))}
+ <h3>Key editor</h3>${row('Close the editor',K(MODN,'Enter')+' or '+K('Esc'))}${row('Next / previous field',K('Tab')+' / '+K('Shift','Tab'))}</div>
+ <div><h3>Writing bindings</h3>${row(`Keys in brackets become tags`,`<code>[Shift]</code> → ${tg('Shift')}`)}${row('Separate trigger parts with commas','<code>[Shift], x2</code>')}${row('Hold or double-tap','<code>Hold</code> · <code>x2</code>')}${row('Same key + trigger twice','Conflict warning in the sidebar')}</div></div>
+ <div class="df"><button class="btn primary" data-a="ok">Got it</button></div>`,{wide:true,onClose:()=>{}});
+ d.onclick=e=>{if(e.target.closest('[data-a]'))closeModal(null)}}
+function findKey(code){if(UI.focus||ED||!modal.hidden)return;const id={OSLeft:'MetaLeft',OSRight:'MetaRight'}[code]||code,P=prof(),iv=inView(m=>view(m).ids.has(id)),best=iv?.v,bv=iv?.vis??-1;
  const nm=keyName(id)||code;if(!best)return toast(`${nm} isn’t on ${P.maps.length>1?'any of these layouts':'this layout'}`);
  if(bv<best.sec.getBoundingClientRect().height*.5)best.sec.scrollIntoView({behavior:'smooth',block:'nearest'});
  views.forEach(v=>{if(v.find&&v!==best){v.find=null;draw(v)}});best.find=id;draw(best);clearTimeout(best.findT);best.findT=setTimeout(()=>{best.find=null;draw(best)},2500);
